@@ -1,0 +1,26 @@
+{
+  "loanDuration": {
+    "standard": "14 days",
+    "newReleases": "7 days",
+    "reference": "In-library use only (no checkout)"
+  },
+  "renewal": {
+    "maxRenewals": 2,
+    "renewalPeriod": "14 days each",
+    "conditions": "No renewals if another patron has a hold on the item"
+  },
+  "fines": {
+    "dailyRate": "$0.25 per day",
+    "maxFine": "$10.00 per item",
+    "gracePeriod": "3 days"
+  },
+  "membership": {
+    "eligibility": "Open to all residents. Students and staff get free membership.",
+    "registration": "Bring valid ID and proof of address to the circulation desk.",
+    "cardReplacement": "$5.00 for lost or damaged cards"
+  },
+  "limits": {
+    "maxBooks": 10,
+    "maxHolds": 5
+  }
+}
