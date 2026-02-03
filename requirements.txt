@@ -1,0 +1,7 @@
+# System Requirements
+# Node.js: v14.0.0 or higher (for backend and frontend)
+# Python: 3.8 or higher (for Python backend alternative)
+
+# Python Backend Dependencies
+flask>=2.3.0
+flask-cors>=4.0.0
