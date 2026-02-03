@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Assistant - Smart Book Search & Borrowing</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <!-- Site Navigation -->
+  <nav class="site-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-logo">📚</span>
+        <span>Library Assistant</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html" class="nav-btn">Login</a></li>
+        <li><a href="register.html" class="nav-btn nav-btn-primary">Register</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Your Smart Library Assistant</h1>
+      <p class="hero-subtitle">Search books, get recommendations, borrow items, and manage your reading—all through natural conversation.</p>
+      <div class="hero-actions">
+        <a href="chat.html" class="btn btn-primary btn-lg">Start Chatting</a>
+        <a href="register.html" class="btn btn-outline btn-lg">Create Account</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon">🤖</div>
+        <p>"Find books by J.K. Rowling"</p>
+        <p>"Recommend something fun"</p>
+        <p>"I want to borrow Harry Potter"</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="section features">
+    <div class="container">
+      <h2 class="section-title">What You Can Do</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Smart Search</h3>
+          <p>Search by author, title, genre, or just describe what you want. Get relevant book suggestions instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3>Borrow Books</h3>
+          <p>Borrow books with one message. Track due dates and view your borrowing history.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>Search History</h3>
+          <p>Your past searches are saved. Re-run any search with a single click.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3>Library Policies</h3>
+          <p>Ask about loan duration, renewals, fines, membership—get clear answers anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section cta-section">
+    <div class="container">
+      <h2>Ready to Explore?</h2>
+      <p class="cta-text">Start chatting with the Library Assistant—no account needed. Register to save your history.</p>
+      <div class="cta-buttons">
+        <a href="chat.html" class="btn btn-primary btn-lg">Open Chat</a>
+        <a href="about.html" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="nav-logo">📚</span>
+          <span>Library Assistant</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="chat.html">Chat</a>
+          <a href="about.html">About</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2025 Library Assistant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

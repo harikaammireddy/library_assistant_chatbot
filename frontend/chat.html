@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat - Library Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <!-- Site Navigation -->
+  <nav class="site-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-logo">📚</span>
+        <span>Library Assistant</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chat.html" class="active">Chat</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><span id="userName" class="nav-user"></span></li>
+        <li><a href="login.html" id="loginLink" class="nav-btn">Login</a></li>
+        <li><button id="logoutBtn" class="nav-btn" style="display:none" type="button">Logout</button></li>
+        <li><a href="register.html" class="nav-btn nav-btn-primary">Register</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <div class="chat-page">
+    <header class="chat-header">
+      <div class="header-content">
+        <div class="logo">🤖</div>
+        <div class="header-title">
+          <h1>Library Assistant Chat</h1>
+          <p class="status" id="connectionStatus">Connecting...</p>
+        </div>
+        <div class="header-actions">
+          <button id="historyBtn" class="icon-btn" title="Search History">📋</button>
+          <button id="clearBtn" class="icon-btn" title="Clear Chat">🗑️</button>
+          <a href="about.html" class="icon-btn" title="About">ℹ️</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="history-panel" id="historyPanel">
+      <div class="history-header">
+        <h3>Previous Searches</h3>
+        <button id="closeHistory" class="icon-btn small">✕</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="history-empty" id="historyEmpty">No searches yet. Start chatting!</p>
+      </div>
+    </div>
+
+    <main class="chat-main">
+      <div class="messages" id="messages">
+        <div class="message bot welcome-msg">
+          <div class="avatar">🤖</div>
+          <div class="bubble">
+            <p>Hello! I'm your Library Assistant. Type <strong>anything</strong> to get book suggestions:</p>
+            <ul>
+              <li>Author: <em>"Books by J.K. Rowling"</em></li>
+              <li>Genre: <em>"Fantasy books"</em></li>
+              <li>Topic: <em>"Recommend something fun"</em> or <em>"Adventure books"</em></li>
+              <li>Borrow: <em>"I want to borrow Harry Potter"</em></li>
+            </ul>
+            <p>Use <strong>History</strong> to see past searches, <strong>Clear</strong> to start fresh.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <input type="text" id="messageInput" placeholder="Type anything - author, genre, topic, or ask for suggestions..." autocomplete="off" maxlength="500">
+        <button id="sendBtn" type="button" aria-label="Send message">
+          <span>Send</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('navToggle')?.addEventListener('click', () => {
+      document.querySelector('.nav-links')?.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

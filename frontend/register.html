@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Library Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="layout.css">
+  <style>
+    .auth-page { max-width: 400px; margin: 2rem auto; padding: 2rem; }
+    .auth-page h1 { text-align: center; margin-bottom: 1.5rem; font-size: 1.75rem; }
+    .auth-form { display: flex; flex-direction: column; gap: 1rem; }
+    .auth-form label { font-size: 0.9rem; color: var(--text-muted); }
+    .auth-form input { padding: 0.875rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 1rem; width: 100%; }
+    .auth-form input:focus { outline: none; border-color: var(--accent); }
+    .auth-form button { padding: 0.875rem; background: var(--accent); color: white; border: none; border-radius: 10px; font-weight: 600; font-size: 1rem; cursor: pointer; }
+    .auth-form button:hover { background: var(--accent-hover); }
+    .auth-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-links { text-align: center; margin-top: 1.5rem; }
+    .auth-links a { color: var(--accent); text-decoration: none; }
+    .auth-links a:hover { text-decoration: underline; }
+    .auth-error { color: #ff5252; font-size: 0.9rem; margin-top: 0.5rem; }
+    .auth-logo { text-align: center; font-size: 3rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body class="auth-with-nav">
+  <nav class="site-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><span class="nav-logo">📚</span><span>Library Assistant</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html" class="nav-btn">Login</a></li>
+        <li><a href="register.html" class="nav-btn nav-btn-primary active">Register</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+  <main>
+    <div class="auth-page">
+      <div class="auth-logo">📚</div>
+      <h1>Create Account</h1>
+      <p style="text-align:center;color:var(--text-muted);margin-bottom:1.5rem;">Join Library Assistant</p>
+      <form class="auth-form" id="registerForm">
+        <div>
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Choose a username (min 3 chars)" required minlength="3" autocomplete="username">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required autocomplete="email">
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Choose a password (min 6 chars)" required minlength="6" autocomplete="new-password">
+        </div>
+        <div>
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required autocomplete="new-password">
+        </div>
+        <p class="auth-error" id="errorMsg"></p>
+        <button type="submit" id="submitBtn">Register</button>
+      </form>
+      <p class="auth-links">
+        Already have an account? <a href="login.html">Login</a><br>
+        <a href="chat.html">Continue as guest</a>
+      </p>
+    </div>
+  </main>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const err = document.getElementById('errorMsg');
+      err.textContent = '';
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      if (password !== confirm) {
+        err.textContent = 'Passwords do not match';
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await fetch('http://localhost:3001/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            password: password
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          err.style.color = '#00c853';
+          err.textContent = data.message || 'Registration successful! Redirecting to login...';
+          setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+        } else {
+          err.textContent = data.error || 'Registration failed';
+          btn.disabled = false;
+        }
+      } catch (e) {
+        err.textContent = 'Cannot connect to server. Is the backend running?';
+        btn.disabled = false;
+      }
+    });
+    document.getElementById('navToggle')?.addEventListener('click', () => {
+      document.querySelector('.nav-links')?.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

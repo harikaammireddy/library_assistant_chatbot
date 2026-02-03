@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Library Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="layout.css">
+  <style>
+    .about-page { max-width: 700px; margin: 2rem auto; padding: 2rem; }
+    .about-page h1 { margin-bottom: 1rem; }
+    .about-page h2 { margin: 1.5rem 0 0.75rem; font-size: 1.1rem; color: var(--accent); }
+    .about-page p, .about-page li { line-height: 1.6; margin-bottom: 0.5rem; }
+    .about-page ul { margin-left: 1.5rem; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><span class="nav-logo">📚</span><span>Library Assistant</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="login.html" class="nav-btn">Login</a></li>
+        <li><a href="register.html" class="nav-btn nav-btn-primary">Register</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <main class="section">
+    <div class="container">
+      <div class="about-page">
+        <h1>📚 Library Assistant Chatbot</h1>
+        <p>An intelligent conversational system that helps library patrons find books, understand borrowing policies, and manage their reading.</p>
+        
+        <h2>Features</h2>
+        <ul>
+          <li><strong>Smart Search</strong> – Type anything: author, genre, topic, or ask for recommendations</li>
+          <li><strong>Book Suggestions</strong> – Get relevant books for prompts like "adventure", "romance", "something fun"</li>
+          <li><strong>Borrowing</strong> – Borrow books and track due dates</li>
+          <li><strong>History</strong> – View your previous searches and borrowing history</li>
+          <li><strong>Policies</strong> – Learn about loan duration, renewals, fines, and membership</li>
+          <li><strong>User Accounts</strong> – Register and login to save your history across sessions</li>
+        </ul>
+        
+        <h2>How to Use</h2>
+        <ul>
+          <li>Go to <a href="chat.html">Chat</a> and type any prompt – the bot suggests relevant books</li>
+          <li>Click <strong>History</strong> (📋) to see past searches</li>
+          <li>Click <strong>Clear</strong> (🗑️) to start a new conversation</li>
+          <li>Say "I want to borrow [title]" to borrow a book</li>
+          <li>Say "Show me my borrowing history" to see borrowed items</li>
+        </ul>
+        
+        <h2>Technologies</h2>
+        <p>Frontend: HTML, CSS, JavaScript | Backend: Python (Flask) | Database: SQLite | Data: JSON</p>
+        
+        <p style="margin-top:2rem">
+          <a href="index.html" class="btn btn-outline">← Home</a>
+          <a href="chat.html" class="btn btn-primary" style="margin-left:0.5rem">Open Chat</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="chat.html">Chat</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+      <p class="footer-copy">&copy; 2025 Library Assistant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle')?.addEventListener('click', () => {
+      document.querySelector('.nav-links')?.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
